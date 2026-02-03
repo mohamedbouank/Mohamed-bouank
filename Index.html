@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Site</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #90ee90; /* Couleur vert clair */
+            color: black;
+            text-align: center;
+        }
+        #question {
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+        #message {
+            display: none;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 18px;
+            margin: 5px;
+            cursor: pointer;
+            color: black;
+        }
+        .options {
+            display: none; /* Cacher les options au début */
+        }
+    </style>
+</head>
+<body>
+    <div id="question">واش مقلقا؟</div>
+    <div id="message"></div>
+    
+    <button id="buttonLa">لا</button>
+    <button id="buttonAh">أه</button>
+
+    <div id="newQuestion" style="display:none;">شنو بغيتي باش ماتبقاي مقلقا؟</div>
+    <div class="options" id="options">
+        <button id="buttonIphone">📱 iPhone 17</button>
+        <button id="buttonGold">💰 ذهب</button>
+        <button id="buttonKhimar">🧕 الخيمار</button>
+    </div>
+
+    <script>
+        const message = document.getElementById('message');
+        const question = document.getElementById('question');
+        const newQuestion = document.getElementById('newQuestion');
+        const options = document.getElementById('options');
+
+        const buttonAh = document.getElementById('buttonAh');
+        const buttonLa = document.getElementById('buttonLa');
+
+        buttonLa.addEventListener('click', () => {
+            question.style.display = 'none'; // Masque la question initiale
+            message.style.display = 'block';
+            message.textContent = 'مأكدااااااا؟';
+        });
+
+        buttonAh.addEventListener('click', () => {
+            question.style.display = 'none'; // Masque la question initiale
+            newQuestion.style.display = 'block'; // Affiche la nouvelle question
+            options.style.display = 'block'; // Affiche les options
+            buttonLa.style.display= 'block';
+            buttonAh.style.display= 'block';
+            message.textContent= ' '
+        });
+
+        document.getElementById('buttonIphone').addEventListener('click', () => {
+            message.textContent = 'ماحشمتش جمع مالغيتها أنا';
+            message.style.display = 'block'; // Affiche le message
+        });
+
+        document.getElementById('buttonGold').addEventListener('click', () => {
+            message.textContent = 'حتى يهبط ونشره لك';
+            message.style.display = 'block'; // Affiche le message
+        });
+
+        document.getElementById('buttonKhimar').addEventListener('click', () => {
+            message.textContent = '🫶هاكا نبغيك جاتك 🫶';
+            message.style.display = 'block'; // Affiche le message
+        });
+    </script>
+</body>
+</html>
